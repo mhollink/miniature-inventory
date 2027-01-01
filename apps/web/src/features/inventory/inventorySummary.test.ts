@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { summariseInventory, completionPercentage } from "./inventorySummary";
+import {
+  summariseInventory,
+  completionPercentage,
+  summariseGroup,
+  summariseModels,
+} from "./inventorySummary";
 
 import { mockCollections } from "../../mocks/inventory";
 
@@ -33,5 +38,29 @@ describe("completionPercentage", () => {
 
   it("returns zero for an empty inventory", () => {
     expect(completionPercentage(summariseInventory([]))).toBe(0);
+  });
+});
+
+describe("summariseGroup", () => {
+  it("calculates quantities for a single group", () => {
+    const group = mockCollections[0].groups[0];
+
+    expect(summariseGroup(group)).toEqual({
+      painted: 272,
+      inProgress: 38,
+      unstarted: 68,
+      total: 378,
+    });
+  });
+});
+
+describe("summariseModels", () => {
+  it("supports groups without models", () => {
+    expect(summariseModels([])).toEqual({
+      painted: 0,
+      inProgress: 0,
+      unstarted: 0,
+      total: 0,
+    });
   });
 });

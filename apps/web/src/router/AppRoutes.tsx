@@ -1,7 +1,9 @@
-import { Route, Routes, useParams } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 import { AppLayout } from "../layouts/AppLayout";
 import { OverviewPage } from "../pages/OverviewPage";
+import { InventoryPage } from "../pages/InventoryPage";
+import { CollectionPage } from "../pages/CollectionPage";
 import { PlaceholderPage } from "../pages/PlaceholderPage";
 
 import {
@@ -10,19 +12,11 @@ import {
   settingsNavigation,
 } from "./navigation";
 
-import { mockCollections } from "../mocks/inventory";
-
-function CollectionPage() {
-  const { collectionId } = useParams();
-
-  const collection = mockCollections.find((item) => item.id === collectionId);
-
-  return <PlaceholderPage title={collection?.name ?? "Collection not found"} />;
-}
-
 export function AppRoutes() {
+  const implementedRoutes = ["/", "/inventory"];
+
   const placeholderRoutes = [
-    ...primaryNavigation.filter((item) => item.to !== "/"),
+    ...primaryNavigation.filter((item) => !implementedRoutes.includes(item.to)),
     ...hobbyNavigation,
     settingsNavigation,
   ];
@@ -32,6 +26,9 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route index element={<OverviewPage />} />
 
+        <Route path="/inventory" element={<InventoryPage />} />
+        <Route path="/inventory/:collectionId" element={<CollectionPage />} />
+
         {placeholderRoutes.map((item) => (
           <Route
             key={item.to}
@@ -39,8 +36,6 @@ export function AppRoutes() {
             element={<PlaceholderPage title={item.label} />}
           />
         ))}
-
-        <Route path="/inventory/:collectionId" element={<CollectionPage />} />
 
         <Route path="*" element={<PlaceholderPage title="Page not found" />} />
       </Route>

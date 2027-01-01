@@ -1,20 +1,14 @@
-import type { Collection, InventorySummary } from "./types";
+import type { Collection, Group, Model, InventorySummary } from "./types";
 
-export function summariseInventory(
-  collections: readonly Collection[],
-): InventorySummary {
+export function summariseModels(models: readonly Model[]): InventorySummary {
   let painted = 0;
   let inProgress = 0;
   let unstarted = 0;
 
-  for (const collection of collections) {
-    for (const group of collection.groups) {
-      for (const model of group.models) {
-        painted += model.quantities.painted;
-        inProgress += model.quantities.inProgress;
-        unstarted += model.quantities.unstarted;
-      }
-    }
+  for (const model of models) {
+    painted += model.quantities.painted;
+    inProgress += model.quantities.inProgress;
+    unstarted += model.quantities.unstarted;
   }
 
   return {
@@ -23,6 +17,20 @@ export function summariseInventory(
     unstarted,
     total: painted + inProgress + unstarted,
   };
+}
+
+export function summariseGroup(group: Group): InventorySummary {
+  return summariseModels(group.models);
+}
+
+export function summariseInventory(
+  collections: readonly Collection[],
+): InventorySummary {
+  return summariseModels(
+    collections.flatMap((collection) =>
+      collection.groups.flatMap((group) => group.models),
+    ),
+  );
 }
 
 export function completionPercentage(summary: InventorySummary): number {
