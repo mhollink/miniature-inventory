@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+coverage/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+firebase-service-account.json
+
+# Cache
+.phpunit.cache/
+*.log
+
+# IDE
+.idea/
+.vscode/g

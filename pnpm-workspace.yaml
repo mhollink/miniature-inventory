@@ -1,0 +1,6 @@
+packages:
+  - "apps/web"
+  - "packages/*"
+allowBuilds:
+  "@firebase/util": true
+  protobufjs: true
