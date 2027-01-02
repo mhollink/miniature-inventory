@@ -4,6 +4,8 @@ import { AppLayout } from "../layouts/AppLayout";
 import { OverviewPage } from "../pages/OverviewPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { CollectionPage } from "../pages/CollectionPage";
+import { ProjectsPage } from "../pages/ProjectsPage";
+import { ProjectPage } from "../pages/ProjectPage";
 import { PlaceholderPage } from "../pages/PlaceholderPage";
 
 import {
@@ -13,7 +15,7 @@ import {
 } from "./navigation";
 
 export function AppRoutes() {
-  const implementedRoutes = ["/", "/inventory"];
+  const implementedRoutes = ["/", "/inventory", "/projects"];
 
   const placeholderRoutes = [
     ...primaryNavigation.filter((item) => !implementedRoutes.includes(item.to)),
@@ -28,6 +30,9 @@ export function AppRoutes() {
 
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/inventory/:collectionId" element={<CollectionPage />} />
+
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:projectId" element={<ProjectPage />} />
 
         {placeholderRoutes.map((item) => (
           <Route

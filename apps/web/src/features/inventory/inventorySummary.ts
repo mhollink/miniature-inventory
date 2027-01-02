@@ -1,14 +1,16 @@
 import type { Collection, Group, Model, InventorySummary } from "./types";
 
-export function summariseModels(models: readonly Model[]): InventorySummary {
+export function summariseQuantities(
+  quantities: readonly WorkflowQuantities[],
+): InventorySummary {
   let painted = 0;
   let inProgress = 0;
   let unstarted = 0;
 
-  for (const model of models) {
-    painted += model.quantities.painted;
-    inProgress += model.quantities.inProgress;
-    unstarted += model.quantities.unstarted;
+  for (const quantity of quantities) {
+    painted += quantity.painted;
+    inProgress += quantity.inProgress;
+    unstarted += quantity.unstarted;
   }
 
   return {
@@ -17,6 +19,10 @@ export function summariseModels(models: readonly Model[]): InventorySummary {
     unstarted,
     total: painted + inProgress + unstarted,
   };
+}
+
+export function summariseModels(models: readonly Model[]): InventorySummary {
+  return summariseQuantities(models.map((model) => model.quantities));
 }
 
 export function summariseGroup(group: Group): InventorySummary {
